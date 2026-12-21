@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | KTM 250 Duke</title>
+<link rel="stylesheet" href="./styles/styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container header-wrap"><a class="brand" href="index.html"><span class="brand-mark"></span> KTM 250 Duke</a><nav class="site-nav"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="bike-details.html">250 Duke</a><a href="compare.html">Compare</a><a href="custom-builder.html">CustomBuilder</a><a href="recommendation.html">Recommendation</a><a href="booking.html">Booking</a><a href="dashboard.html">Dashboard</a><a class="active" href="login.html">Login</a></nav></div></header>
+    <main class="container page-hero">
+      <span class="eyebrow">Login</span>
+      <h1>Welcome back</h1>
+      <form class="form-card section-block" id="login-form">
+        <div class="form-grid">
+          <div class="form-group"><label for="email">Email</label><input class="input" id="email" type="email" placeholder="you@example.com"></div>
+          <div class="form-group"><label for="password">Password</label><input class="input" id="password" type="password" placeholder="••••••••"></div>
+        </div>
+        <p class="card-text" data-status aria-live="polite"></p>
+        <div class="section-block"><button class="btn btn-primary" type="submit">Login</button> <a class="btn btn-secondary" href="register.html">Register</a></div>
+      </form>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 KTM Bike Showroom</p><p>Login screen.</p></div></footer>
+<script src="./services/api.js"></script>
+    <script>
+      // Redirect logic handled by `frontend/src/services/api.js`.
+    </script>
+
+  </body>
+</html>

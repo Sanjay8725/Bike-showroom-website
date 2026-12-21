@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="KTM Bike Showroom website" />
+    <title>KTM 250 Duke | Bike Showroom</title>
+<link rel="stylesheet" href="./styles/styles.css" />
+    <script>
+      // If a user clicks any page link from index, redirect to login.
+      // This prevents navigating to other pages without authentication.
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("a[href]").forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const href = a.getAttribute("href");
+            // Allow login link to work.
+            if (href && href.toLowerCase() !== "login.html") {
+              e.preventDefault();
+              window.location.href = "login.html";
+            }
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="brand" href="index.html"><span class="brand-mark"></span> KTM 250 Duke</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="active" href="index.html">Home</a>
+          <a href="bikes.html">Bikes</a>
+          <a href="bike-details.html">250 Duke</a>
+          <a href="compare.html">Compare</a>
+          <a href="custom-builder.html">CustomBuilder</a>
+          <a href="recommendation.html">Recommendation</a>
+          <a href="booking.html">Booking</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <span class="eyebrow">KTM 250 Duke</span>
+          <h1>Unleash the Street Fighter.</h1>
+          <p>Inspired by the official KTM 250 Duke page, this showroom highlights sharp styling, street performance, and the orange KTM attitude in a premium dark layout.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="bikes.html">Explore Bikes</a>
+            <a class="btn btn-secondary" href="booking.html">Book a Test Ride</a>
+            <a class="btn btn-secondary" href="bike-details.html">View 250 Duke</a>
+          </div>
+          <div class="stats hero-stats">
+            <div class="stat"><strong>31</strong><span>PS Power</span></div>
+            <div class="stat"><strong>25</strong><span>Nm Torque</span></div>
+            <div class="stat"><strong>5"</strong><span>TFT Display</span></div>
+          </div>
+        </div>
+        <div class="hero-card glass-card">
+          <img src="https://s7g10.scene7.com/is/image/ktm/KTM-adventure-bikes-segment-page-hero-image-4:Large?wid=1575&hei=676&dpr=off" alt="KTM Adventure motorcycle" />
+          <div class="hero-card-caption">
+            <strong>KTM 250 Duke</strong>
+            <span>Sharp lines, lightweight handling, aggressive street presence.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">250 Duke highlights</span>
+          <h2>Built to dominate the city</h2>
+        </div>
+        <div class="feature-cards">
+          <article class="feature-card glass-card">
+            <h3>Street-ready stance</h3>
+            <p>Muscular tank design, sharp bodywork, and KTM’s signature orange accenting.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Digital cockpit</h3>
+            <p>Modern rider info layout with a clean, highly visible display and essential data at a glance.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Confidence in corners</h3>
+            <p>Light chassis feel, premium suspension setup, and a planted riding position for the city.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Color & style</span>
+          <h2>Choose your KTM look</h2>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card glass-card"><span class="swatch orange"></span><strong>Electric Cyan</strong><small>Fresh modern highlight</small></div>
+          <div class="swatch-card glass-card"><span class="swatch black"></span><strong>Graphite Navy</strong><small>Deep showroom contrast</small></div>
+          <div class="swatch-card glass-card"><span class="swatch silver"></span><strong>Platinum Steel</strong><small>Clean premium finish</small></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>© 2026 KTM 250 Duke Showroom</p>
+        <p>Inspired by ktmindia.com/ktm-bikes/naked-bike/ktm-250-duke</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | KTM 250 Duke</title>
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container header-wrap"><a class="brand" href="index.html"><span class="brand-mark"></span> KTM 250 Duke</a><nav class="site-nav"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="bike-details.html">250 Duke</a><a href="compare.html">Compare</a><a href="custom-builder.html">CustomBuilder</a><a href="recommendation.html">Recommendation</a><a href="booking.html">Booking</a><a class="active" href="dashboard.html">Dashboard</a><a href="login.html">Login</a></nav></div></header>
+    <main class="container page-hero" data-dashboard-page>
+      <span class="eyebrow">Dashboard</span>
+      <h1>Your KTM 250 Duke bookings and profile</h1>
+      <section class="dashboard-grid section-block">
+        <article class="dashboard-card glass-card">
+          <h2 id="profile-name" data-profile-name>Rider profile</h2>
+          <p class="card-text" data-profile-meta>Rider profile, saved bikes, and preferences.</p>
+          <div class="stats">
+            <div class="stat"><strong data-booking-count>0</strong><span>Bookings</span></div>
+            <div class="stat"><strong data-saved-bike-count>0</strong><span>Saved bikes</span></div>
+            <div class="stat"><strong data-rating-value>8.7</strong><span>Rating</span></div>
+          </div>
+        </article>
+
+        <article class="dashboard-card glass-card">
+          <h2>Recent bookings</h2>
+          <div data-recent-bookings>
+            <p class="card-text">No bookings yet.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 KTM Bike Showroom</p><p>Profile and booking overview.</p></div></footer>
+    <script src="../services/api.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (window.__bike_api && window.__bike_api.requireAuth) {
+          if (!window.__bike_api.requireAuth({ redirectTo: 'login.html' })) return;
+        }
+
+        const bookingCountEl = document.querySelector('[data-booking-count]');
+        const recentEl = document.querySelector('[data-recent-bookings]');
+
+        if (!window.__bike_api?.apiGetMyBookings) return;
+
+        const renderEmpty = () => {
+          if (recentEl) recentEl.innerHTML = '<p class="card-text">No bookings yet.</p>';
+          if (bookingCountEl) bookingCountEl.textContent = '0';
+        };
+
+        try {
+          const data = await window.__bike_api.apiGetMyBookings();
+          const bookings = data?.bookings || [];
+
+          if (bookingCountEl) bookingCountEl.textContent = String(bookings.length);
+
+          if (!recentEl) return;
+          if (!bookings.length) return renderEmpty();
+
+          const list = bookings
+            .slice(0, 5)
+            .map((b) => {
+              const when = [b.preferred_date, b.preferred_time].filter(Boolean).join(' ');
+              const status = b.status ? String(b.status) : 'pending';
+              const bikeId = b.bike_id != null ? String(b.bike_id) : '';
+              return `
+                <div class="glass-card" style="padding:12px; margin-bottom:10px;">
+                  <div><strong>${b.customer_name || 'Customer'}</strong></div>
+                  <div style="opacity:.85; font-size:0.95em; margin-top:4px;">
+                    Bike ID: ${bikeId} | ${when}
+                  </div>
+                  <div style="opacity:.85; font-size:0.95em; margin-top:4px;">Status: ${status}</div>
+                </div>
+              `;
+            })
+            .join('');
+
+          recentEl.innerHTML = list;
+        } catch (e) {
+          renderEmpty();
+          // If auth expired, just show empty.
+        }
+      });
+    </script>
+  </body>
+</html>
+

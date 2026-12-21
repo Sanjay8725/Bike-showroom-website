@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CustomBuilder | KTM 250 Duke</title>
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container header-wrap"><a class="brand" href="index.html"><span class="brand-mark"></span> KTM 250 Duke</a><nav class="site-nav"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="bike-details.html">250 Duke</a><a href="compare.html">Compare</a><a class="active" href="custom-builder.html">CustomBuilder</a><a href="recommendation.html">Recommendation</a><a href="booking.html">Booking</a><a href="dashboard.html">Dashboard</a><a href="login.html">Login</a></nav></div></header>
+    <main class="container page-hero">
+      <span class="eyebrow">Custom builder</span>
+      <h1>Customize your 250 Duke</h1>
+      <section class="form-card section-block">
+        <div class="form-grid">
+          <div class="form-group"><label for="model">Model</label><select id="model"><option>Duke 200</option><option>RC 390</option><option>Adventure 390</option></select></div>
+          <div class="form-group"><label for="color">Color</label><select id="color"><option>Orange</option><option>Black</option><option>White</option></select></div>
+          <div class="form-group"><label for="wheels">Wheel set</label><select id="wheels"><option>Alloy</option><option>Spoke</option></select></div>
+          <div class="form-group"><label for="budget">Budget</label><input class="input" id="budget" type="range" min="100000" max="500000" value="325000"></div>
+
+          <div class="form-group"><label for="customer-name">Your name</label><input class="input" id="customer-name" type="text" placeholder="Enter your name" /></div>
+          <div class="form-group"><label for="customer-email">Email</label><input class="input" id="customer-email" type="email" placeholder="you@example.com" /></div>
+          <div class="form-group"><label for="customer-phone">Phone</label><input class="input" id="customer-phone" type="tel" placeholder="10-digit mobile" /></div>
+        </div>
+        <div class="section-block">
+          <button class="btn btn-primary" id="save-build-btn" type="button">Save Build</button>
+        </div>
+        <p class="card-text" data-status aria-live="polite"></p>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.__bike_api && window.__bike_api.requireAuth) {
+      if (!window.__bike_api.requireAuth({ redirectTo: 'login.html' })) return;
+    }
+
+    const btn = document.getElementById('save-build-btn');
+    if (!btn) return;
+
+    btn.addEventListener('click', async () => {
+      const getVal = (id) => document.getElementById(id)?.value;
+      const payload = {
+        model: getVal('model'),
+        color: getVal('color'),
+        wheels: getVal('wheels'),
+        budget: getVal('budget'),
+        customerName: getVal('customer-name'),
+        customerEmail: getVal('customer-email'),
+        customerPhone: getVal('customer-phone'),
+      };
+
+      // Save to backend (Supabase) so it can be reused later.
+      try {
+        if (window.__bike_api?.apiSaveBuild) {
+          const statusEl = document.querySelector('p[data-status]');
+          if (statusEl) {
+            statusEl.textContent = 'Saving build...';
+            statusEl.style.color = '#d7f6ff';
+          }
+
+          await window.__bike_api.apiSaveBuild(payload);
+
+          // Pop success message only after data is stored in DB successfully.
+          if (statusEl) {
+            statusEl.textContent = 'Build saved successfully!';
+            statusEl.style.color = '#7CFF91';
+          }
+        }
+      } catch (e) {
+        // If backend save fails, still allow sessionStorage flow.
+        // (User can proceed to booking.)
+        const statusEl = document.querySelector('p[data-status]');
+        if (statusEl) {
+          statusEl.textContent = 'Build saved, but we could not confirm on the server.';
+          statusEl.style.color = '#ff7b7b';
+        }
+      }
+
+      sessionStorage.setItem('builderForm', JSON.stringify(payload));
+      // Let the user see the success message briefly.
+      setTimeout(() => {
+        window.location.href = 'booking.html';
+      }, 800);
+    });
+  });
+</script>
+
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 KTM Bike Showroom</p><p>Builder options and accessories.</p></div></footer>
+  </body>
+</html>
+

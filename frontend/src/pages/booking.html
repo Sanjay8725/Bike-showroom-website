@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking | KTM 250 Duke</title>
+<link rel="stylesheet" href="./styles/styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container header-wrap"><a class="brand" href="index.html"><span class="brand-mark"></span> KTM 250 Duke</a><nav class="site-nav"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="bike-details.html">250 Duke</a><a href="compare.html">Compare</a><a href="custom-builder.html">CustomBuilder</a><a href="recommendation.html">Recommendation</a><a class="active" href="booking.html">Booking</a><a href="dashboard.html">Dashboard</a><a href="login.html">Login</a></nav></div></header>
+    <main class="container page-hero">
+      <span class="eyebrow">Booking</span>
+      <h1>Reserve your KTM 250 Duke test ride</h1>
+      <form class="form-card section-block" id="booking-form">
+        <div class="form-grid">
+          <div class="form-group"><label for="name">Full name</label><input class="input" id="name" type="text" placeholder="Your name"></div>
+          <div class="form-group"><label for="phone">Phone</label><input class="input" id="phone" type="tel" placeholder="Mobile number"></div>
+          <div class="form-group"><label for="bike">Bike</label><select id="bike"><option value="">Select bike...</option><option value="Duke 125">Duke 125</option><option value="Duke 200">Duke 200</option><option value="RC 200">RC 200</option><option value="RC 390">RC 390</option><option value="Duke 250" selected>Duke 250</option><option value="Duke 390">Duke 390</option><option value="Adventure 250">Adventure 250</option><option value="Adventure 390">Adventure 390</option></select></div>
+          <div class="form-group"><label for="date">Date</label><input class="input" id="date" type="date"></div>
+          <div class="form-group"><label for="time">Time</label><input class="input" id="time" type="time"></div>
+          <div class="form-group"><label for="notes">Notes</label><textarea id="notes" rows="4" placeholder="Add any requests..."></textarea></div>
+        </div>
+        <p class="card-text" data-status aria-live="polite"></p>
+        <div class="section-block"><button class="btn btn-primary" type="submit">Submit Booking</button></div>
+      </form>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 KTM Bike Showroom</p><p>Test ride booking form.</p></div></footer>
+      <script>
+      // Prefill booking form from Custom Builder (if available).
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.__bike_api && window.__bike_api.requireAuth) {
+          if (!window.__bike_api.requireAuth({ redirectTo: 'login.html' })) return;
+        }
+
+        const raw = sessionStorage.getItem('builderForm');
+        if (!raw) return;
+
+        try {
+          const data = JSON.parse(raw);
+          const nameEl = document.getElementById('name');
+          const phoneEl = document.getElementById('phone');
+          const bikeEl = document.getElementById('bike');
+
+          if (data.customerName && nameEl) nameEl.value = data.customerName;
+          if (data.customerPhone && phoneEl) phoneEl.value = data.customerPhone;
+
+          // Convert builder model -> dropdown value
+          if (data.model && bikeEl) {
+            const modelMap = {
+              "Duke 125": "Duke 125",
+              "Duke 200": "Duke 200",
+              "RC 200": "RC 200",
+              "RC 390": "RC 390",
+              "Adventure 250": "Adventure 250",
+              "Adventure 390": "Adventure 390",
+              "Duke 250": "Duke 250",
+              "Duke 390": "Duke 390"
+            };
+            const mapped = modelMap[data.model] || data.model;
+            // Only set if option exists
+            const opt = Array.from(bikeEl.options).find((o) => o.value === mapped);
+            if (opt) bikeEl.value = mapped;
+          }
+        } catch (e) {
+          // ignore
+        }
+      });
+    </script>
+<script src="./services/api.js"></script>
+  </body>
+</html>
